@@ -27,7 +27,7 @@ jobs:
         continue-on-error: true
         run: flutter test
       - name: Compilar APK release
-        run: flutter build apk --release --target-platform android-arm,android-arm64
+        run: flutter build apk --release --target-platform android-arm64
       - name: Renombrar
         run: cp build/app/outputs/flutter-apk/app-release.apk velocimetro-gps.apk
       - name: Guardar APK como artefacto
@@ -39,4 +39,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${{ github.ref_name }}" velocimetro-gps.apk --title "Velocímetro GPS ${{ github.ref_name }}" --notes "APK para Android 6+. Lee el GPS del teléfono y muestra la velocidad en tiempo real." --repo "${{ github.repository }}"
+        run: gh release create "${{ github.ref_name }}" velocimetro-gps.apk --title "Velocímetro GPS ${{ github.ref_name }}" --notes "APK de 64 bits para Android 6+. Lee el GPS del teléfono y muestra la velocidad en tiempo real." --repo "${{ github.repository }}"
